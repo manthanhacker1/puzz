@@ -3,8 +3,8 @@ import streamlit as st
 import streamlit.components.v1 as components
 
 st.set_page_config(
-    page_title="A Little Something for Manisha",
-    page_icon="🌹",
+    page_title="A Little Sunshine for Manisha",
+    page_icon="🌻",
     layout="wide"
 )
 
@@ -22,386 +22,353 @@ html = r"""
 <head>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <style>
-@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,500&family=Cormorant+Garamond:wght@400;500;600&display=swap');
 
-* { box-sizing: border-box; }
-
-body {
-    margin: 0;
-    background: #fff8f6;
-    color: #563d45;
+*{box-sizing:border-box}
+body{margin:0;background:#fff9e9;color:#65513b}
+.scene{
+ min-height:950px;position:relative;overflow:hidden;text-align:center;
+ padding:48px 15px 65px;
+ background:
+ radial-gradient(ellipse at 50% 55%,#fffef1 0%,transparent 55%),
+ linear-gradient(160deg,#fffaf0,#fff1d5 65%,#f7e6c7);
 }
-
-.scene {
-    min-height: 1000px;
-    position: relative;
-    overflow: hidden;
-    text-align: center;
-    padding: 55px 20px 70px;
-    background:
-      radial-gradient(ellipse at 50% 35%, #fff 0%, transparent 60%),
-      linear-gradient(145deg, #fff7f5, #f9e8eb 55%, #f8e7df);
+.content{max-width:720px;margin:auto;position:relative;z-index:2}
+.kicker{font:12px 'Cormorant Garamond';letter-spacing:4px;text-transform:uppercase;color:#b58a4a}
+h1{font:400 clamp(42px,8vw,70px) 'Playfair Display';color:#76552e;line-height:1.15;margin:20px 0 10px}
+h1 em{color:#c28b35}
+.subtitle{font:italic 20px 'Cormorant Garamond';color:#96794f;line-height:1.6}
+.garden{
+ height:350px;max-width:620px;margin:15px auto 5px;
+ position:relative;
+ background:linear-gradient(180deg,#fff9e9,#fff4d9);
+ border-radius:50% 50% 18px 18px / 35% 35% 18px 18px;
 }
-
-.scene:before {
-    content: "";
-    position: absolute;
-    inset: 0;
-    pointer-events: none;
-    opacity: .5;
-    background-image:
-      radial-gradient(#d6a9ae 1px, transparent 1px);
-    background-size: 35px 35px;
+.garden:after{
+ content:"";position:absolute;bottom:0;left:0;right:0;height:65px;
+ background:linear-gradient(0deg,#d9e4b6,#d9e4b600);
+ border-radius:0 0 18px 18px;z-index:0;
 }
-
-.content {
-    max-width: 720px;
-    margin: auto;
-    position: relative;
-    z-index: 2;
+.sunflower{position:absolute;bottom:30px;width:125px;height:300px;z-index:1}
+.sunflower:nth-child(1){left:1%;transform:scale(.78)}
+.sunflower:nth-child(2){left:18%;transform:scale(.95)}
+.sunflower:nth-child(3){left:39%;transform:scale(1.12)}
+.sunflower:nth-child(4){left:62%;transform:scale(.95)}
+.sunflower:nth-child(5){left:80%;transform:scale(.78)}
+.stem{fill:none;stroke:#668d4d;stroke-width:6;stroke-linecap:round}
+.leaf{fill:#77a45c;stroke:#557c43;stroke-width:1}
+.head{transform-origin:60px 70px;transform-box:view-box}
+.petals{
+ fill:#f3bd36;stroke:#df9d1c;stroke-width:1.5;
+ transform-origin:60px 70px;transform-box:view-box;
+ transform:scale(.08);opacity:0;
 }
-
-.small-title {
-    font: 12px 'Cormorant Garamond', serif;
-    letter-spacing: 5px;
-    text-transform: uppercase;
-    color: #ad7c85;
+.petal2{fill:#ffd65b}
+.center{
+ fill:#59402b;stroke:#3e2d20;stroke-width:2;
+ transform-origin:60px 70px;transform-box:view-box;
+ transform:scale(.1);
 }
-
-h1 {
-    font: 400 clamp(43px, 8vw, 75px) 'Playfair Display', serif;
-    line-height: 1.15;
-    color: #754b59;
-    margin: 20px 0 8px;
+.seed{fill:#c18b42;opacity:.8}
+.bloom .petals{animation:openFlower 1.8s cubic-bezier(.2,.8,.2,1) forwards}
+.bloom .petal2{animation-delay:.1s}
+.bloom .center{animation:centerOpen 1.2s .55s forwards}
+@keyframes openFlower{
+ 0%{transform:scale(.08);opacity:0}
+ 70%{transform:scale(1.13);opacity:1}
+ 100%{transform:scale(1);opacity:1}
 }
-
-h1 em {
-    color: #bd7589;
-    font-weight: 400;
+@keyframes centerOpen{
+ to{transform:scale(1)}
 }
-
-.subtitle {
-    font: italic 19px 'Cormorant Garamond', serif;
-    color: #a27b83;
-    margin: 10px auto 0;
+.closedbud{
+ fill:#4f8247;stroke:#37633c;stroke-width:2;
+ transform-origin:60px 70px;transform-box:view-box;
 }
-
-.bouquet {
-    width: min(100%, 530px);
-    height: 380px;
-    margin: 10px auto 0;
-    position: relative;
+.bloom .closedbud{animation:budDisappear .7s forwards}
+@keyframes budDisappear{to{transform:scale(.1);opacity:0}}
+.flower-sway{animation:sway 4s ease-in-out infinite alternate;transform-origin:60px 260px}
+@keyframes sway{from{rotate:-2deg}to{rotate:2deg}}
+.note{
+ max-width:530px;margin:12px auto 0;
+ font:18px/1.7 'Cormorant Garamond';color:#806847;
+ min-height:55px;padding:8px;
 }
-
-.bouquet svg {
-    width: 100%;
-    height: 100%;
-    overflow: visible;
+.action{
+ border:0;border-radius:40px;padding:15px 28px;
+ background:linear-gradient(120deg,#f3c85f,#df9d35);
+ color:#563b1b;font-weight:600;font-size:14px;
+ box-shadow:0 8px 25px #c18b3540;cursor:pointer;
+ transition:.25s;margin:10px 5px;
 }
-
-.stem {
-    fill: none;
-    stroke: #638b69;
-    stroke-width: 5;
-    stroke-linecap: round;
-    stroke-dasharray: 300;
-    stroke-dashoffset: 300;
-    animation: grow 2.8s ease forwards;
+.action:hover{transform:translateY(-3px);box-shadow:0 12px 30px #c18b3555}
+.action:disabled{opacity:.5;cursor:default;transform:none}
+#smileBtn{display:none;background:linear-gradient(120deg,#ffe3a0,#f3b94d)}
+#final{display:none;animation:reveal 1.2s ease both}
+@keyframes reveal{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+.final-title{
+ font:italic clamp(28px,6vw,43px) 'Playfair Display';
+ color:#a66c25;line-height:1.35;margin:20px auto;
 }
-
-.leaf {
-    fill: #719777;
-    transform-box: fill-box;
-    transform-origin: center;
-    animation: leaf 1.3s ease 1.6s both;
+.final-note{
+ max-width:530px;margin:18px auto;padding:22px;
+ border:1px solid #e9d4a7;background:#ffffff85;border-radius:15px;
+ font:18px/1.8 'Cormorant Garamond';color:#806847;
 }
-
-@keyframes grow {
-    to { stroke-dashoffset: 0; }
+.drop{
+ position:absolute;top:-25px;width:9px;height:15px;
+ border-radius:60% 40% 60% 40%;background:#7fc8e8;
+ opacity:0;z-index:4;pointer-events:none;
 }
-
-@keyframes leaf {
-    from { transform: scale(0); }
-    to { transform: scale(1); }
+.watering .drop{animation:rain 1s ease-in infinite}
+@keyframes rain{
+ 0%{transform:translateY(0) scale(.7);opacity:0}
+ 20%{opacity:.9}
+ 100%{transform:translateY(290px) scale(1);opacity:0}
 }
-
-.rose {
-    transform-box: fill-box;
-    transform-origin: center;
-    animation: bloom 1.8s cubic-bezier(.2,.8,.2,1) both;
+.petal-fall{
+ position:absolute;top:-30px;z-index:3;pointer-events:none;
+ color:#efbd45;opacity:0;animation:fall 7s linear infinite;
 }
-
-.rose.delay1 { animation-delay: .4s; }
-.rose.delay2 { animation-delay: .8s; }
-.rose.delay3 { animation-delay: 1.1s; }
-
-@keyframes bloom {
-    0% { transform: scale(.02) rotate(-30deg); opacity: 0; }
-    70% { transform: scale(1.12) rotate(5deg); opacity: 1; }
-    100% { transform: scale(1) rotate(0); opacity: 1; }
+@keyframes fall{
+ 0%{transform:translateY(-20px) rotate(0);opacity:0}
+ 15%{opacity:.8}
+ 100%{transform:translateY(1000px) rotate(360deg);opacity:0}
 }
-
-.petals {
-    fill: #bd4568;
-    stroke: #e98ca1;
-    stroke-width: 1.4;
-}
-
-.inner {
-    fill: #e77991;
-    stroke: #f5a9b4;
-    stroke-width: 1;
-}
-
-.core { fill: #862a49; }
-
-.rose2 .petals { fill: #d76c83; }
-.rose2 .inner { fill: #f3a2ae; }
-
-.rose3 .petals { fill: #a93259; }
-.rose3 .inner { fill: #dc6381; }
-
-.ribbon {
-    fill: #c18b8b;
-    stroke: #f0c4c4;
-    stroke-width: 1.5;
-}
-
-.note {
-    max-width: 560px;
-    margin: 5px auto 0;
-    padding: 34px 30px;
-    border: 1px solid #e9c7ca;
-    border-radius: 5px;
-    background: rgba(255,255,255,.63);
-    box-shadow: 0 15px 55px #a66e7c12;
-}
-
-.note-label {
-    font: 11px 'Cormorant Garamond', serif;
-    letter-spacing: 4px;
-    color: #b47e89;
-    text-transform: uppercase;
-}
-
-.note h2 {
-    font: italic 32px 'Playfair Display', serif;
-    font-weight: 400;
-    color: #a65d73;
-    margin: 17px 0 20px;
-}
-
-.note p {
-    font: 19px/1.8 'Cormorant Garamond', serif;
-    color: #765b61;
-    margin: 13px 0;
-}
-
-.signature {
-    font: italic 23px 'Playfair Display', serif;
-    color: #b16d81;
-    margin-top: 25px;
-}
-
-.footer {
-    font: italic 16px 'Cormorant Garamond', serif;
-    color: #aa8188;
-    margin-top: 30px;
-}
-
-.falling {
-    position: absolute;
-    z-index: 1;
-    top: -35px;
-    pointer-events: none;
-    color: #d9849b;
-    opacity: 0;
-    animation: fall linear infinite;
-}
-
-@keyframes fall {
-    0% { transform: translateY(-20px) rotate(0deg); opacity: 0; }
-    15% { opacity: .7; }
-    85% { opacity: .5; }
-    100% { transform: translateY(1100px) rotate(300deg); opacity: 0; }
-}
-
-.glow {
-    position: absolute;
-    width: 170px;
-    height: 170px;
-    border-radius: 50%;
-    background: #fff;
-    filter: blur(65px);
-    opacity: .65;
-}
-
-.glow.left { left: -90px; top: 300px; }
-.glow.right { right: -90px; top: 500px; }
-
-@media(max-width:500px) {
-    .scene { padding: 42px 13px 55px; }
-    .bouquet { height: 290px; }
-    .note { padding: 27px 19px; }
-    .note p { font-size: 18px; }
+.footer{font:italic 16px 'Cormorant Garamond';color:#b08c5d;margin-top:35px}
+@media(max-width:520px){
+ .scene{padding:35px 8px 45px}
+ .garden{height:280px}
+ .sunflower{transform:scale(.7)!important}
+ .sunflower:nth-child(1){left:-4%}
+ .sunflower:nth-child(2){left:14%}
+ .sunflower:nth-child(3){left:34%;transform:scale(.85)!important}
+ .sunflower:nth-child(4){left:58%}
+ .sunflower:nth-child(5){left:77%}
 }
 </style>
 </head>
-
 <body>
-<div class="scene">
-    <div class="glow left"></div>
-    <div class="glow right"></div>
+<div class="scene" id="scene">
+ <div class="content">
+  <div class="kicker">A little sunshine, just for you</div>
+  <h1>Manisha's<br><em>Sunflower Garden</em></h1>
+  <div class="subtitle">
+   These little flowers are waiting for someone special.
+  </div>
 
-    <div class="content">
-        <div class="small-title">A little something, made with love</div>
+  <div class="garden" id="garden">
 
-        <h1>For You,<br><em>Manisha</em></h1>
+   <div class="sunflower"><svg viewBox="0 0 120 300">
+    <g class="flower-sway">
+     <path class="stem" d="M60 280 Q55 190 60 70"/>
+     <path class="leaf" d="M57 205 Q8 165 13 205 Q32 233 57 205Z"/>
+     <path class="leaf" d="M60 245 Q108 205 105 245 Q83 270 60 245Z"/>
+     <g class="head">
+      <g class="petals">
+       <ellipse cx="60" cy="29" rx="12" ry="28"/>
+       <ellipse cx="60" cy="111" rx="12" ry="28"/>
+       <ellipse cx="19" cy="70" rx="28" ry="12"/>
+       <ellipse cx="101" cy="70" rx="28" ry="12"/>
+       <ellipse cx="31" cy="41" rx="12" ry="28" transform="rotate(-45 31 41)"/>
+       <ellipse cx="89" cy="41" rx="12" ry="28" transform="rotate(45 89 41)"/>
+       <ellipse cx="31" cy="99" rx="12" ry="28" transform="rotate(45 31 99)"/>
+       <ellipse cx="89" cy="99" rx="12" ry="28" transform="rotate(-45 89 99)"/>
+      </g>
+      <circle class="center" cx="60" cy="70" r="26"/>
+      <g class="closedbud"><ellipse cx="60" cy="70" rx="13" ry="25"/></g>
+     </g>
+    </g></svg></div>
 
-        <div class="subtitle">
-            Because some people deserve flowers, even on ordinary days.
-        </div>
+   <div class="sunflower"><svg viewBox="0 0 120 300">
+    <g class="flower-sway">
+     <path class="stem" d="M60 280 Q70 180 60 70"/>
+     <path class="leaf" d="M63 210 Q110 170 108 210 Q85 235 63 210Z"/>
+     <path class="leaf" d="M59 245 Q12 207 15 245 Q38 267 59 245Z"/>
+     <g class="head">
+      <g class="petals petal2">
+       <ellipse cx="60" cy="29" rx="12" ry="28"/>
+       <ellipse cx="60" cy="111" rx="12" ry="28"/>
+       <ellipse cx="19" cy="70" rx="28" ry="12"/>
+       <ellipse cx="101" cy="70" rx="28" ry="12"/>
+       <ellipse cx="31" cy="41" rx="12" ry="28" transform="rotate(-45 31 41)"/>
+       <ellipse cx="89" cy="41" rx="12" ry="28" transform="rotate(45 89 41)"/>
+       <ellipse cx="31" cy="99" rx="12" ry="28" transform="rotate(45 31 99)"/>
+       <ellipse cx="89" cy="99" rx="12" ry="28" transform="rotate(-45 89 99)"/>
+      </g>
+      <circle class="center" cx="60" cy="70" r="26"/>
+      <g class="closedbud"><ellipse cx="60" cy="70" rx="13" ry="25"/></g>
+     </g>
+    </g></svg></div>
 
-        <div class="bouquet">
-        <svg viewBox="0 0 530 380" role="img" aria-label="A bouquet of blooming pink and red roses">
+   <div class="sunflower"><svg viewBox="0 0 120 300">
+    <g class="flower-sway">
+     <path class="stem" d="M60 280 Q45 180 60 70"/>
+     <path class="leaf" d="M53 205 Q4 165 10 205 Q30 230 53 205Z"/>
+     <path class="leaf" d="M60 245 Q108 205 105 245 Q83 270 60 245Z"/>
+     <g class="head">
+      <g class="petals">
+       <ellipse cx="60" cy="29" rx="12" ry="28"/>
+       <ellipse cx="60" cy="111" rx="12" ry="28"/>
+       <ellipse cx="19" cy="70" rx="28" ry="12"/>
+       <ellipse cx="101" cy="70" rx="28" ry="12"/>
+       <ellipse cx="31" cy="41" rx="12" ry="28" transform="rotate(-45 31 41)"/>
+       <ellipse cx="89" cy="41" rx="12" ry="28" transform="rotate(45 89 41)"/>
+       <ellipse cx="31" cy="99" rx="12" ry="28" transform="rotate(45 31 99)"/>
+       <ellipse cx="89" cy="99" rx="12" ry="28" transform="rotate(-45 89 99)"/>
+      </g>
+      <circle class="center" cx="60" cy="70" r="26"/>
+      <g class="closedbud"><ellipse cx="60" cy="70" rx="13" ry="25"/></g>
+     </g>
+    </g></svg></div>
 
-            <!-- Stems -->
-            <path class="stem" d="M265 345 Q250 220 115 100"/>
-            <path class="stem" d="M265 345 Q260 205 205 65"/>
-            <path class="stem" d="M265 345 Q265 190 270 45"/>
-            <path class="stem" d="M265 345 Q290 205 365 70"/>
-            <path class="stem" d="M265 345 Q310 230 425 130"/>
-            <path class="stem" d="M265 345 Q210 230 165 165"/>
+   <div class="sunflower"><svg viewBox="0 0 120 300">
+    <g class="flower-sway">
+     <path class="stem" d="M60 280 Q50 190 60 70"/>
+     <path class="leaf" d="M57 210 Q8 170 13 210 Q32 235 57 210Z"/>
+     <path class="leaf" d="M60 245 Q108 205 105 245 Q83 270 60 245Z"/>
+     <g class="head">
+      <g class="petals petal2">
+       <ellipse cx="60" cy="29" rx="12" ry="28"/>
+       <ellipse cx="60" cy="111" rx="12" ry="28"/>
+       <ellipse cx="19" cy="70" rx="28" ry="12"/>
+       <ellipse cx="101" cy="70" rx="28" ry="12"/>
+       <ellipse cx="31" cy="41" rx="12" ry="28" transform="rotate(-45 31 41)"/>
+       <ellipse cx="89" cy="41" rx="12" ry="28" transform="rotate(45 89 41)"/>
+       <ellipse cx="31" cy="99" rx="12" ry="28" transform="rotate(45 31 99)"/>
+       <ellipse cx="89" cy="99" rx="12" ry="28" transform="rotate(-45 89 99)"/>
+      </g>
+      <circle class="center" cx="60" cy="70" r="26"/>
+      <g class="closedbud"><ellipse cx="60" cy="70" rx="13" ry="25"/></g>
+     </g>
+    </g></svg></div>
 
-            <!-- Leaves -->
-            <path class="leaf" d="M220 255 Q145 200 160 250 Q184 278 220 255Z"/>
-            <path class="leaf" d="M288 245 Q365 185 345 240 Q320 270 288 245Z"/>
-            <path class="leaf" d="M240 300 Q180 265 190 305 Q211 328 240 300Z"/>
-            <path class="leaf" d="M290 305 Q350 260 338 304 Q320 328 290 305Z"/>
-            <path class="leaf" d="M165 180 Q95 130 110 185 Q132 208 165 180Z"/>
-            <path class="leaf" d="M365 170 Q425 120 415 175 Q395 198 365 170Z"/>
+   <div class="sunflower"><svg viewBox="0 0 120 300">
+    <g class="flower-sway">
+     <path class="stem" d="M60 280 Q70 190 60 70"/>
+     <path class="leaf" d="M63 210 Q110 170 108 210 Q85 235 63 210Z"/>
+     <path class="leaf" d="M59 245 Q12 207 15 245 Q38 267 59 245Z"/>
+     <g class="head">
+      <g class="petals">
+       <ellipse cx="60" cy="29" rx="12" ry="28"/>
+       <ellipse cx="60" cy="111" rx="12" ry="28"/>
+       <ellipse cx="19" cy="70" rx="28" ry="12"/>
+       <ellipse cx="101" cy="70" rx="28" ry="12"/>
+       <ellipse cx="31" cy="41" rx="12" ry="28" transform="rotate(-45 31 41)"/>
+       <ellipse cx="89" cy="41" rx="12" ry="28" transform="rotate(45 89 41)"/>
+       <ellipse cx="31" cy="99" rx="12" ry="28" transform="rotate(45 31 99)"/>
+       <ellipse cx="89" cy="99" rx="12" ry="28" transform="rotate(-45 89 99)"/>
+      </g>
+      <circle class="center" cx="60" cy="70" r="26"/>
+      <g class="closedbud"><ellipse cx="60" cy="70" rx="13" ry="25"/></g>
+     </g>
+    </g></svg></div>
+  </div>
 
-            <!-- Rose 1 -->
-            <g class="rose rose2 delay1" transform="translate(112 93)">
-                <ellipse class="petals" rx="34" ry="27" transform="rotate(-20)"/>
-                <ellipse class="petals" rx="31" ry="25" transform="rotate(35)"/>
-                <ellipse class="petals" rx="29" ry="31" transform="rotate(75)"/>
-                <ellipse class="petals" rx="26" ry="32" transform="rotate(130)"/>
-                <ellipse class="inner" rx="18" ry="20" transform="rotate(-25)"/>
-                <path class="core" d="M-10 -4 Q-5 -19 9 -10 Q20 3 4 15 Q-11 15 -10 -4Z"/>
-            </g>
+  <div id="step1">
+   <div class="note">
+    <div class="kicker">STEP ONE</div>
+    <p>These little sunflowers are thirsty...</p>
+    <p>Will you give them some water?</p>
+   </div>
+   <button class="action" id="waterBtn" onclick="waterFlowers()">
+    💧 WATER THE FLOWERS
+   </button>
+  </div>
 
-            <!-- Rose 2 -->
-            <g class="rose delay2" transform="translate(205 59)">
-                <ellipse class="petals" rx="35" ry="28" transform="rotate(-20)"/>
-                <ellipse class="petals" rx="32" ry="25" transform="rotate(35)"/>
-                <ellipse class="petals" rx="29" ry="31" transform="rotate(75)"/>
-                <ellipse class="petals" rx="27" ry="32" transform="rotate(130)"/>
-                <ellipse class="inner" rx="19" ry="20" transform="rotate(-25)"/>
-                <path class="core" d="M-10 -4 Q-5 -19 9 -10 Q20 3 4 15 Q-11 15 -10 -4Z"/>
-            </g>
+  <div id="step2" style="display:none">
+   <div class="note">
+    <div class="kicker">ONE LAST LITTLE THING</div>
+    <p>They've had their water...</p>
+    <p>But I think they're still waiting for something.</p>
+    <p style="font-size:23px;color:#bd8434">Now give me your prettiest smile, Manisha! ☀️</p>
+   </div>
+   <button class="action" onclick="bloomFlowers()">
+    😊 HERE'S MY SMILE
+   </button>
+  </div>
 
-            <!-- Rose 3 -->
-            <g class="rose rose3" transform="translate(270 39) scale(1.12)">
-                <ellipse class="petals" rx="35" ry="28" transform="rotate(-20)"/>
-                <ellipse class="petals" rx="32" ry="25" transform="rotate(35)"/>
-                <ellipse class="petals" rx="29" ry="31" transform="rotate(75)"/>
-                <ellipse class="petals" rx="27" ry="32" transform="rotate(130)"/>
-                <ellipse class="inner" rx="19" ry="20" transform="rotate(-25)"/>
-                <path class="core" d="M-10 -4 Q-5 -19 9 -10 Q20 3 4 15 Q-11 15 -10 -4Z"/>
-            </g>
-
-            <!-- Rose 4 -->
-            <g class="rose rose2 delay3" transform="translate(365 67)">
-                <ellipse class="petals" rx="34" ry="27" transform="rotate(-20)"/>
-                <ellipse class="petals" rx="31" ry="25" transform="rotate(35)"/>
-                <ellipse class="petals" rx="29" ry="31" transform="rotate(75)"/>
-                <ellipse class="petals" rx="26" ry="32" transform="rotate(130)"/>
-                <ellipse class="inner" rx="18" ry="20" transform="rotate(-25)"/>
-                <path class="core" d="M-10 -4 Q-5 -19 9 -10 Q20 3 4 15 Q-11 15 -10 -4Z"/>
-            </g>
-
-            <!-- Rose 5 -->
-            <g class="rose rose3 delay1" transform="translate(425 126) scale(.78)">
-                <ellipse class="petals" rx="34" ry="27"/>
-                <ellipse class="petals" rx="29" ry="31" transform="rotate(70)"/>
-                <ellipse class="inner" rx="18" ry="20"/>
-                <path class="core" d="M-10 -4 Q-5 -19 9 -10 Q20 3 4 15 Q-11 15 -10 -4Z"/>
-            </g>
-
-            <!-- Rose 6 -->
-            <g class="rose delay3" transform="translate(165 159) scale(.75)">
-                <ellipse class="petals" rx="34" ry="27"/>
-                <ellipse class="petals" rx="29" ry="31" transform="rotate(70)"/>
-                <ellipse class="inner" rx="18" ry="20"/>
-                <path class="core" d="M-10 -4 Q-5 -19 9 -10 Q20 3 4 15 Q-11 15 -10 -4Z"/>
-            </g>
-
-            <!-- Bouquet wrapping -->
-            <path d="M175 255 Q265 280 355 255 L320 360 Q265 380 210 360Z"
-                  fill="#f0d8d4" opacity=".88"/>
-            <path d="M175 255 Q265 280 355 255" fill="none" stroke="#d4a5a4" stroke-width="3"/>
-            <path class="ribbon" d="M225 295 Q265 310 305 295 L293 326 Q265 316 237 326Z"/>
-            <path class="ribbon" d="M240 312 Q200 332 205 360 Q242 345 260 315Z"/>
-            <path class="ribbon" d="M290 312 Q330 332 325 360 Q288 345 270 315Z"/>
-
-        </svg>
-        </div>
-
-        <div class="note">
-            <div class="note-label">A little note from my heart</div>
-
-            <h2>I'm truly sorry, Manisha.</h2>
-
-            <p>
-                I know things became difficult, and I feel genuinely bad
-                that my actions played a part in it.
-            </p>
-
-            <p>
-                I never wanted to be a reason for you to face any
-                difficulty or uncomfortable situation. You didn't deserve that.
-            </p>
-
-            <p>
-                I can't undo what happened, but I can learn from it
-                and be more thoughtful with my actions.
-            </p>
-
-            <p>
-                These flowers won't fix everything. I just wanted
-                to do something small to make you smile and remind
-                you how much I value you.
-            </p>
-
-            <div class="signature">
-                With a sincere apology ❤️
-            </div>
-        </div>
-
-        <div class="footer">
-            Some flowers are given without a special occasion.
-            Just because someone is special.
-        </div>
+  <div id="final" style="display:none">
+   <div class="final-title">
+    Dekha Manisha...<br>
+    tumhari smile ne khila diye ye flowers! ❤️
+   </div>
+   <div class="note">
+    <div class="kicker">A LITTLE NOTE FOR YOU</div>
+    <p>
+     I know things became difficult, and I'm genuinely sorry
+     that my actions played a part in it.
+    </p>
+    <p>
+     I never wanted to be a reason for you to face any
+     uncomfortable situation. You didn't deserve that.
+    </p>
+    <p>
+     I can't undo what happened, but I can be more thoughtful
+     going forward.
+    </p>
+    <p>
+     These sunflowers are just a little reminder:
+     keep smiling, because your smile makes things brighter.
+    </p>
+    <div style="font:italic 23px 'Playfair Display';color:#b77c36;margin-top:20px">
+     Keep smiling, sunshine. 🌻
     </div>
+   </div>
+   <div class="subtitle">A little sunshine, made especially for you.</div>
+  </div>
+ </div>
 </div>
 
 <script>
-const scene = document.querySelector(".scene");
+function waterFlowers(){
+ const garden=document.getElementById("garden");
+ garden.classList.add("watering");
 
-for(let i=0; i<22; i++){
-    const petal = document.createElement("span");
-    petal.className = "falling";
-    petal.textContent = ["✿","❀","✧"][Math.floor(Math.random()*3)];
-    petal.style.left = Math.random()*100 + "%";
-    petal.style.animationDuration = (7 + Math.random()*9) + "s";
-    petal.style.animationDelay = (Math.random()*10) + "s";
-    petal.style.fontSize = (12 + Math.random()*13) + "px";
-    scene.appendChild(petal);
+ const btn=document.getElementById("waterBtn");
+ btn.disabled=true;
+ btn.innerText="WATERING YOUR FLOWERS... 💧";
+
+ for(let i=0;i<35;i++){
+  const d=document.createElement("span");
+  d.className="drop";
+  d.style.left=(5+Math.random()*90)+"%";
+  d.style.animationDelay=(Math.random()*1.3)+"s";
+  d.style.animationDuration=(.7+Math.random()*.7)+"s";
+  garden.appendChild(d);
+ }
+
+ setTimeout(()=>{
+  garden.classList.remove("watering");
+  document.getElementById("step1").style.display="none";
+  document.getElementById("step2").style.display="block";
+ },2500);
+}
+
+function bloomFlowers(){
+ document.querySelectorAll(".head").forEach((flower,i)=>{
+  setTimeout(()=>flower.classList.add("bloom"),i*230);
+ });
+
+ document.getElementById("step2").style.display="none";
+
+ setTimeout(()=>{
+  document.getElementById("final").style.display="block";
+  for(let i=0;i<35;i++){
+   const p=document.createElement("span");
+   p.className="petal-fall";
+   p.innerText="✿";
+   p.style.left=Math.random()*100+"%";
+   p.style.animationDelay=Math.random()*5+"s";
+   p.style.animationDuration=(6+Math.random()*6)+"s";
+   document.getElementById("scene").appendChild(p);
+  }
+  window.scrollTo({top:document.body.scrollHeight,behavior:"smooth"});
+ },2100);
 }
 </script>
 </body>
 </html>
 """
 
-components.html(html, height=1250, scrolling=True)
+components.html(html, height=1200, scrolling=True)
